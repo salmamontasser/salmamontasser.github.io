@@ -1,1 +1,8 @@
-# salmamontasser.github.io
+# سلمى منتصر
+
+موقع أعمال شخصي: HTML وCSS وJavaScript، والحركة بـ GSAP.
+
+- `index.html` المحتوى العربي، و`en.html` الإنجليزي
+- `style.css` التصميم
+- `main.js` الحركة وبيانات دراسات الحالة
+- `case/` صور دراسات الحالة، و`img/` صور المشاهد
