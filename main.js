@@ -38,9 +38,7 @@ const soft=matchMedia('(pointer:coarse)').matches?.35:true;
 
 /* لون القائمة والخيط يتبع المشهد الظاهر أعلى الشاشة: اللوجو كحلي على الفاتح وكريمي على الغامق */
 const dark=h=>{const n=parseInt(h.slice(1),16);return(n>>16)*.3+(n>>8&255)*.59+(n&255)*.11<120};
-let covered=()=>false,scene0=true;
-const over=()=>{const c=covered();$('header').classList.toggle('over',scene0&&c);$('.hero').style.background=c?'#141536':''};
-function tint(i){scene0=!i;over();const r=document.documentElement.style,d=secs[i].dataset;r.setProperty('--ink',d.ink);r.setProperty('--acc',d.acc);r.setProperty('--bg',d.bg);$('header').classList.toggle('dk',dark(d.bg));$('header').classList.toggle('solid',secs[i].id==='about'||secs[i].id==='contact')}
+function tint(i){const r=document.documentElement.style,d=secs[i].dataset;r.setProperty('--ink',d.ink);r.setProperty('--acc',d.acc);r.setProperty('--bg',d.bg);$('header').classList.toggle('dk',dark(d.bg));$('header').classList.toggle('solid',secs[i].id==='about'||secs[i].id==='contact')}
 
 /* الكشيدة: مقاسها ثابت، والحركة إزاحة فقط فلا تعيد حساب الصفحة */
 function kash(h){
@@ -69,8 +67,7 @@ if(!still)$$('.sc').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 220%',
 secs.forEach((s,i)=>i&&ScrollTrigger.create({trigger:s,start:'top 4%',onEnter:()=>tint(i),onLeaveBack:()=>tint(i-1)}));tint(0);
 
 /* البداية: الكشيدة تتمدد ثم تنفتح على الأعمال */
-{const h=$('.hero h1'),k=$('.k',h),g=$('.grow'),st=$('.hero .st'),sp=$('.strip'),so=$('.solly'),dir=EN?1:-1,[A,B]=$$('span',h);
- sp.innerHTML=KEYS.map(k=>`<a href="#${k}" tabindex="-1"><img src="img/cover-${k}.webp" alt="" width="960" height="640"><span dir="auto">${CASES[k][0]}</span></a>`).join('');
+{const h=$('.hero h1'),k=$('.k',h),g=$('.grow'),st=$('.hero .st'),so=$('.solly'),[A,B]=$$('span',h);
  const full=()=>Math.max(40,h.clientWidth-A.offsetWidth-B.offsetWidth);
  const rect=()=>{const a=k.getBoundingClientRect(),b=st.getBoundingClientRect(),z=b.width/st.offsetWidth||1;return{x:(a.left-b.left)/z,y:(a.top-b.top)/z,sx:a.width/z/st.offsetWidth,sy:a.height/z/st.offsetHeight}};
  /* سولي قاعدة على الكشيدة: أكبر مقاس يسعه المكان تحت القائمة */
@@ -78,17 +75,14 @@ secs.forEach((s,i)=>i&&ScrollTrigger.create({trigger:s,start:'top 4%',onEnter:()
   so.style.width=w+'px';so.style.left=r.x+kw/2-w/2+'px';so.style.top=r.y-w*(985/1180-LEAN)+'px'};
  const fit=()=>{k.style.width=full()+'px';sit()};fit();
  const arm=()=>{
-  if(still)return;leave($('.hero'),st);
-  covered=()=>g.style.visibility==='visible'&&gsap.getProperty(g,'y')<$('header').offsetHeight/2;
-  gsap.timeline({defaults:{ease:'none'},onUpdate:over,scrollTrigger:{trigger:'.hero',start:'top top',end:()=>'bottom '+innerHeight*2,scrub:soft,invalidateOnRefresh:true,onRefreshInit:fit}})
-   .set([g,sp],{visibility:'visible'},.001)
-   .fromTo(g,{x:()=>rect().x,y:()=>rect().y,scaleX:()=>rect().sx,scaleY:()=>rect().sy},{x:0,y:0,scaleX:1,scaleY:1,duration:.24,ease:'power3.inOut'},.01)
-   .fromTo(so,{y:0},{y:()=>-rect().y-so.offsetWidth*LEAN-10,duration:.24,ease:'power3.inOut'},.01)
-   .to(A,{xPercent:60,duration:.3,ease:'power2.in'},.03).to(B,{xPercent:-60,duration:.3,ease:'power2.in'},.03)
-   .fromTo(sp,{x:()=>innerWidth*.9*dir},{x:0,duration:.16,ease:'power2.out'},.16)
-   .to(sp,{x:()=>-(sp.offsetWidth-innerWidth)*dir,duration:.62,ease:'sine.inOut'},.36).to({},{duration:.02},.98)
-   .fromTo('.wt',{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.05,ease:'power2.out'},.22)
-   .fromTo('.strip a',{rotation:5*dir,yPercent:14},{rotation:0,yPercent:0,duration:.14,stagger:.03,ease:'power2.out'},.16);
+  if(still)return;
+  const hero=$('.hero');
+  gsap.timeline({defaults:{ease:'none'},onUpdate(){hero.style.background=this.progress()>.9?'#FFF9EF':''},scrollTrigger:{trigger:hero,start:'top top',end:()=>'+='+innerHeight*.45,scrub:soft,invalidateOnRefresh:true,onRefreshInit:fit}})
+   .set(g,{visibility:'visible'},.001)
+   .fromTo(g,{x:()=>rect().x,y:()=>rect().y,scaleX:()=>rect().sx,scaleY:()=>rect().sy},{x:0,y:0,scaleX:1,scaleY:1,duration:.88,ease:'power3.inOut'},.02)
+   .fromTo(g,{backgroundPosition:'0% 0%'},{backgroundPosition:'0% 100%',duration:.42,ease:'power1.inOut'},.24)
+   .fromTo(so,{y:0},{y:()=>-rect().y-so.offsetWidth*LEAN-10,duration:.88,ease:'power3.inOut'},.02)
+   .to(A,{xPercent:60,duration:.9,ease:'power2.in'},.08).to(B,{xPercent:-60,duration:.9,ease:'power2.in'},.08);
  };
  if(still||scrollY>40)arm();
  else{const w=k.offsetWidth;gsap.timeline({onComplete(){arm();ScrollTrigger.refresh()}})
@@ -100,6 +94,18 @@ if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches){
  const P=$$('.solly [id$=Pupil]').map(p=>({p,g:p.parentNode.parentNode,o:{x:0,y:0}}));
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||scrollY>innerHeight)return;P.forEach(({p,g,o})=>{const r=g.getBoundingClientRect(),dx=e.clientX-r.x-r.width/2,dy=e.clientY-r.y-r.height/2,d=Math.hypot(dx,dy)||1,m=Math.min(1,d/160);
   gsap.to(o,{x:-34+dx/d*38*m,y:4+dy/d*18*m,duration:.25,ease:'power2.out',overwrite:true,onUpdate:()=>p.setAttribute('transform',`translate(${o.x} ${o.y})`)})})});
+}
+/* المشاريع: الأغلفة تدخل مع القسم ثم تمشي بالعرض وهو ثابت */
+{const s=$('.works'),sp=$('.strip',s),dir=EN?1:-1;
+ sp.innerHTML=KEYS.map(k=>`<a href="#${k}" tabindex="-1"><img src="img/cover-${k}.webp" alt="" width="960" height="640"><span dir="auto">${CASES[k][0]}</span></a>`).join('');
+ if(!still){
+  gsap.timeline({defaults:{ease:'power2.out'},scrollTrigger:{trigger:s,start:'top 70%',end:'top top',scrub:soft}})
+   .fromTo('.strip a',{x:i=>dir*(120+i*60),rotation:4*dir},{x:0,rotation:0,duration:1},0).from('.wt .stk',{scale:1.7,rotation:-24,autoAlpha:0,duration:.35,ease:'back.out(1.6)'},.6);
+  gsap.to(sp,{x:()=>-(sp.offsetWidth-innerWidth)*dir,ease:'none',scrollTrigger:{trigger:s,start:()=>'top -'+innerHeight*.12,end:()=>'bottom '+innerHeight*2.08,scrub:soft,invalidateOnRefresh:true}});
+  leave(s,$('.st',s));
+  /* كل ستيكر يتلصق مرة واحدة وقت ما محطته تظهر */
+  $$('.path .stk').forEach(e=>gsap.from(e,{scale:1.6,rotation:-22,autoAlpha:0,duration:.5,ease:'back.out(1.7)',scrollTrigger:{trigger:e,start:'top 84%'}}));
+ }
 }
 /* رنّان: رنين ثم شريطان متعاكسان */
 {const [F2,F]=$$('.film'),im=a=>a.map(i=>`<img src="img/r${i}.webp" alt="">`).join('');F.innerHTML=im([0,1,2,3,4,5,6,7]);F2.innerHTML=im([5,3,7,1,6,0,4,2]);
