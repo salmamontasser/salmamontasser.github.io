@@ -39,7 +39,7 @@ const soft=matchMedia('(pointer:coarse)').matches?.35:true;
 /* لون القائمة والخيط يتبع المشهد الظاهر أعلى الشاشة: اللوجو كحلي على الفاتح وكريمي على الغامق */
 const dark=h=>{const n=parseInt(h.slice(1),16);return(n>>16)*.3+(n>>8&255)*.59+(n&255)*.11<120};
 let covered=()=>false,scene0=true;
-const over=()=>$('header').classList.toggle('over',scene0&&covered());
+const over=()=>{const c=covered();$('header').classList.toggle('over',scene0&&c);$('.hero').style.background=c?'#141536':''};
 function tint(i){scene0=!i;over();const r=document.documentElement.style,d=secs[i].dataset;r.setProperty('--ink',d.ink);r.setProperty('--acc',d.acc);r.setProperty('--bg',d.bg);$('header').classList.toggle('dk',dark(d.bg));$('header').classList.toggle('solid',secs[i].id==='about'||secs[i].id==='contact')}
 
 /* الكشيدة: مقاسها ثابت، والحركة إزاحة فقط فلا تعيد حساب الصفحة */
@@ -69,8 +69,8 @@ if(!still)$$('.sc').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 220%',
 secs.forEach((s,i)=>i&&ScrollTrigger.create({trigger:s,start:'top 4%',onEnter:()=>tint(i),onLeaveBack:()=>tint(i-1)}));tint(0);
 
 /* البداية: الكشيدة تتمدد ثم تنفتح على الأعمال */
-{const h=$('.hero h1'),k=$('.k',h),g=$('.grow'),st=$('.hero .st'),sp=$('.strip'),so=$('.solly'),[A,B]=$$('span',h);
- sp.innerHTML=['r0','sword','tw','dv','bk','gh','r5','w3'].map(n=>`<img src="img/${n}.webp" alt="">`).join('');
+{const h=$('.hero h1'),k=$('.k',h),g=$('.grow'),st=$('.hero .st'),sp=$('.strip'),so=$('.solly'),dir=EN?1:-1,[A,B]=$$('span',h);
+ sp.innerHTML=KEYS.map(k=>`<a href="#${k}" tabindex="-1"><img src="img/cover-${k}.webp" alt="" width="960" height="640"><span dir="auto">${CASES[k][0]}</span></a>`).join('');
  const full=()=>Math.max(40,h.clientWidth-A.offsetWidth-B.offsetWidth);
  const rect=()=>{const a=k.getBoundingClientRect(),b=st.getBoundingClientRect(),z=b.width/st.offsetWidth||1;return{x:(a.left-b.left)/z,y:(a.top-b.top)/z,sx:a.width/z/st.offsetWidth,sy:a.height/z/st.offsetHeight}};
  /* سولي قاعدة على الكشيدة: أكبر مقاس يسعه المكان تحت القائمة */
@@ -82,16 +82,18 @@ secs.forEach((s,i)=>i&&ScrollTrigger.create({trigger:s,start:'top 4%',onEnter:()
   covered=()=>g.style.visibility==='visible'&&gsap.getProperty(g,'y')<$('header').offsetHeight/2;
   gsap.timeline({defaults:{ease:'none'},onUpdate:over,scrollTrigger:{trigger:'.hero',start:'top top',end:()=>'bottom '+innerHeight*2,scrub:soft,invalidateOnRefresh:true,onRefreshInit:fit}})
    .set([g,sp],{visibility:'visible'},.001)
-   .fromTo(g,{x:()=>rect().x,y:()=>rect().y,scaleX:()=>rect().sx,scaleY:()=>rect().sy},{x:0,y:0,scaleX:1,scaleY:1,duration:.34,ease:'power3.inOut'},.01)
-   .fromTo(so,{y:0},{y:()=>-rect().y-so.offsetWidth*LEAN-10,duration:.34,ease:'power3.inOut'},.01)
+   .fromTo(g,{x:()=>rect().x,y:()=>rect().y,scaleX:()=>rect().sx,scaleY:()=>rect().sy},{x:0,y:0,scaleX:1,scaleY:1,duration:.24,ease:'power3.inOut'},.01)
+   .fromTo(so,{y:0},{y:()=>-rect().y-so.offsetWidth*LEAN-10,duration:.24,ease:'power3.inOut'},.01)
    .to(A,{xPercent:60,duration:.3,ease:'power2.in'},.03).to(B,{xPercent:-60,duration:.3,ease:'power2.in'},.03)
-   .fromTo(sp,{x:()=>innerWidth*.9},{x:()=>-(sp.scrollWidth-innerWidth),duration:.8,ease:'sine.inOut'},.13)
-   .fromTo('.strip img',{rotation:9,yPercent:16},{rotation:-3,yPercent:-4,duration:.75,stagger:.02},.2);
+   .fromTo(sp,{x:()=>innerWidth*.9*dir},{x:0,duration:.16,ease:'power2.out'},.16)
+   .to(sp,{x:()=>-(sp.offsetWidth-innerWidth)*dir,duration:.62,ease:'sine.inOut'},.36).to({},{duration:.02},.98)
+   .fromTo('.wt',{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.05,ease:'power2.out'},.22)
+   .fromTo('.strip a',{rotation:5*dir,yPercent:14},{rotation:0,yPercent:0,duration:.14,stagger:.03,ease:'power2.out'},.16);
  };
  if(still||scrollY>40)arm();
  else{const w=k.offsetWidth;gsap.timeline({onComplete(){arm();ScrollTrigger.refresh()}})
    .from(A,{yPercent:-70,rotation:8,opacity:0,duration:.7,ease:'back.out(1.8)'},.15).fromTo(B,{x:w,yPercent:-70,opacity:0},{x:w,yPercent:0,opacity:1,duration:.7,ease:'back.out(1.8)'},.27)
-   .fromTo(k,{scaleX:0},{scaleX:1,duration:1.2,ease:'expo.inOut'},.75).to(B,{x:0,duration:1.2,ease:'expo.inOut'},.75).from(so,{scale:0,rotation:-10,duration:.75,ease:'back.out(1.7)'},1.55).from('.hero .lead',{opacity:0,duration:.6},1.8)}
+   .fromTo(k,{scaleX:0},{scaleX:1,duration:1.2,ease:'expo.inOut'},.75).to(B,{x:0,duration:1.2,ease:'expo.inOut'},.75).from(so,{scale:0,rotation:-10,duration:.75,ease:'back.out(1.7)'},1.55).from('.intro',{opacity:0,duration:.6},1.8)}
 }
 /* عيون سولي تتبع الماوس؛ على اللمس ترمش فقط */
 if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches){
@@ -205,10 +207,16 @@ if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches){
  sc.style.right='-176px';
 }
 /* التواصل: الكشيدة تتمدد وتتبع المؤشر */
-{const h=$('.contact h2'),q=kash(h),spans=()=>$$('span',h).reduce((a,e)=>a+e.offsetWidth,0),fit=()=>q.k.style.width=Math.max(20,h.clientWidth-spans())+'px',o={p:still?1:0},put=()=>q.set(o.p);fit();put();
- addEventListener('resize',()=>{fit();put()});
- if(!still){gsap.to(o,{p:1,ease:'none',onUpdate:put,scrollTrigger:{trigger:'.contact',start:'top 70%',end:'top 5%',scrub:soft}});
-  $('.contact').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&$('.contact').getBoundingClientRect().top<innerHeight*.05)gsap.to(o,{p:Math.max(.04,EN?e.clientX/innerWidth:1-e.clientX/innerWidth),duration:.8,ease:'elastic.out(1,.5)',overwrite:'auto',onUpdate:put})})}
+{const s=$('.contact'),h=$('h2',s),q=kash(h),so=$('.hi'),R0=425/560,o={p:still?1:0};let w=0,sw=0,x0=0,perch=false;
+ const put=()=>{q.set(o.p);const c=perch?h.offsetLeft+(EN?h.clientWidth-sw/2:sw/2):x0+(EN?1:-1)*w*o.p/2;gsap.set(so,{x:c-sw/2,scale:Math.max(0,Math.min(1,(o.p-.2)/.35))})};
+ const fit=()=>{h.style.marginTop=0;w=Math.max(20,h.clientWidth-$$('span',h).reduce((a,e)=>a+e.offsetWidth,0));q.k.style.width=w+'px';
+  perch=w<(small()?300:200);if(perch&&EN)q.k.style.width=w=0;sw=Math.min(perch?innerWidth*.5:w*.86,innerHeight*(innerHeight<720?.3:.42)/R0);so.style.width=sw+'px';
+  const fs=parseFloat(getComputedStyle(h).fontSize),H=sw*R0,line=()=>q.k.offsetTop-(perch?fs*(EN?.62:.86):0);
+  h.style.marginTop=Math.max(0,H*.97-(line()-h.offsetTop))+'px';
+  x0=h.offsetLeft+(EN?h.clientWidth-w:$('span',h).offsetLeft-h.offsetLeft);so.style.top=line()-H*.97+'px'};
+ fit();put();addEventListener('resize',()=>{fit();put()});
+ if(!still){gsap.to(o,{p:1,ease:'none',onUpdate:put,scrollTrigger:{trigger:s,start:'top 70%',end:'top 5%',scrub:soft}});
+  s.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!perch&&s.getBoundingClientRect().top<innerHeight*.05)gsap.to(o,{p:Math.max(.86,EN?e.clientX/innerWidth:1-e.clientX/innerWidth),duration:.8,ease:'elastic.out(1,.5)',overwrite:'auto',onUpdate:put})})}
 }
 /* مدة كل محطة كشيدة على مقياس السنين */
 if(!still)$$('.path i').forEach(i=>gsap.from(i,{scaleX:0,ease:'power2.out',scrollTrigger:{trigger:i.parentNode,start:'top 88%',end:'top 48%',scrub:soft}}));
