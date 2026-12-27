@@ -2,7 +2,11 @@
 @font-face{font-family:Kufam;src:url(fonts/kufam-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
 @font-face{font-family:Readex;src:url(fonts/readex-pro-arabic-wght-normal.woff2) format("woff2");font-weight:160 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:Readex;src:url(fonts/readex-pro-latin-wght-normal.woff2) format("woff2");font-weight:160 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
-:root{--bg:#ECEAF4;--ink:#25123D;--acc:#FF5C35;--on:#25123D;--kh:.17em;--kd:0em;--g:clamp(20px,5vw,80px)}
+@font-face{font-family:Cairo;src:url(fonts/cairo-arabic-wght-normal.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
+/* هوية Behind the Pixels */
+:root{--navy:#141536;--peri:#989FD4;--butter:#FFE18C;--lav:#EEE8FF;--cream:#FFF9EF;--peach:#F59B80;--brand:"Space Grotesk",Cairo,Tahoma,sans-serif}
+:root{--bg:#989FD4;--ink:#141536;--acc:#FFE18C;--on:#141536;--kh:.17em;--kd:0em;--g:clamp(20px,5vw,80px)}
 *{box-sizing:border-box;min-width:0}
 html{color-scheme:light}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.8 Readex,Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -13,11 +17,14 @@ a{color:inherit;text-underline-offset:.3em}
 :focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 [hidden]{display:none!important}
 
-header{transition:color .35s;color:var(--hink,var(--ink));position:fixed;z-index:30;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px var(--g);font-size:16px}
+header{transition:color .35s;color:var(--navy);position:fixed;z-index:30;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:10px var(--g);font:500 17px/1.6 var(--brand)}
+header.dk,header.over{color:var(--cream)}
+header :focus-visible{outline-color:currentColor}
 header a,header button{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 header nav{display:flex;gap:clamp(14px,2.4vw,34px)}
 header nav>*:hover{text-decoration:underline;text-decoration-thickness:3px}
-.me{font:800 21px Kufam}
+header .me{position:relative;flex:none}.me img{height:54px;width:auto;transition:opacity .35s}.me .cr{position:absolute;inset:auto 0;opacity:0}
+.dk .me img,.over .me img{opacity:0}.dk .me .cr,.over .me .cr{opacity:1}
 #thread{position:fixed;z-index:29;inset:auto 0 0;height:6px;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:background-color .4s}
 
 .sc{height:340vh;position:relative;background:var(--bg);color:var(--ink);margin-top:-100vh;z-index:var(--z)}
@@ -37,9 +44,15 @@ bdi{font-size:.74em;display:inline-block;margin-right:.3em}
 
 /* البداية */
 .hero{height:380vh}
-.hero h1{position:absolute;inset:0 4vw auto;top:43%;transform:translateY(-50%);font-size:17vw;display:flex;align-items:baseline;line-height:1.5}
+.hero h1{position:absolute;inset:0 4vw auto;top:58%;transform:translateY(-50%);font-family:Cairo,Tahoma;font-weight:900;--kh:.147em;--kd:0em;font-size:min(17vw,40vh);display:flex;align-items:baseline;line-height:1.5}
 .hero h1 .k{flex:none;align-self:baseline;margin-inline:-.02em}
-.hero .lead{position:absolute;right:var(--g);bottom:9vh;margin:0;max-width:21em;font-size:clamp(19px,2vw,30px);line-height:1.65}
+.hero .lead{position:absolute;right:var(--g);bottom:9vh;margin:0;max-width:21em;font:500 clamp(18px,1.7vw,26px)/1.65 var(--brand);text-wrap:balance}
+/* سولي متسندة على الكشيدة؛ مكانها ومقاسها من main.js */
+.solly{position:absolute;z-index:6;left:50%;top:14%;width:38vw;pointer-events:none;transform-origin:50% 100%}
+.solly svg{display:block;width:100%;height:auto;overflow:visible}
+#Eye_L,#Eye_R{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.06)}}
+.still #Eye_L,.still #Eye_R{animation:none}
 .grow{position:absolute;inset:0;visibility:hidden;background:var(--ink);transform-origin:0 0;z-index:4}
 .strip{position:absolute;visibility:hidden;z-index:5;top:0;bottom:0;left:0;display:flex;direction:ltr;gap:3vw;align-items:center;padding-inline:3vw}
 .strip img{height:52vh;width:auto;max-width:none}
@@ -143,7 +156,7 @@ dt{font:700 26px Kufam}dd{margin:8px 0 0;max-width:26em}
 .contact p{display:flex;gap:40px;margin:0;font:700 clamp(24px,3vw,44px) Kufam}
 
 #all,#case{position:fixed;inset:0;z-index:50;overflow-y:auto;overscroll-behavior:contain}
-#all{background:#25123D;color:#fff;padding:22px var(--g) 40px;transition:background-color .4s,color .4s}
+#all{background:var(--navy);color:var(--cream);padding:22px var(--g) 40px;transition:background-color .4s,color .4s}
 .x{min-height:44px;padding:0 18px;border:2px solid currentColor;border-radius:4px;font-weight:600}
 #all ol{list-style:none;margin:2vh 0 0;padding:0}
 #all li button{font:800 clamp(26px,min(5.7vh,8.4vw),58px)/1.4 Kufam;display:block;width:100%;text-align:start;min-height:44px}
@@ -158,10 +171,10 @@ dt{font:700 26px Kufam}dd{margin:8px 0 0;max-width:26em}
 @media(min-width:801px) and (max-height:760px){.abeer .cap{top:9vh}.wheel{top:60vh}.wheel img{width:23vh;height:23vh;margin:-11.5vh}.oil img{height:54vh}.in:after{height:54.5vh}.eye img{height:56vh}.eye:after{height:59.5vh}.tw .cap,.gh .cap{bottom:3vh}.cap p{margin-bottom:.9em}}
 @media(max-width:800px),(max-width:1100px) and (orientation:portrait){
  body{font-size:17px}
- header{font-size:15px;padding-inline:16px}.me{font-size:17px}header nav{gap:13px}
+ header{font-size:15px;padding-inline:16px}.me img{height:44px}header nav{gap:13px}
  .cap{right:20px;left:20px;top:88px}
  h2{font-size:min(12.4vw,60px)}bdi{font-size:.62em}
- .hero h1{font-size:21vw;top:38%}
+ .hero h1{font-size:15.5vw;top:55%}.hero .lead{bottom:11vh}
  .strip img{height:40vh}
  .ring{left:-6vw;height:auto;width:96vw}.ring img{width:100%;height:auto}.rings{left:22vw;bottom:44vw}
  .film{top:40%}.film img{height:34vh}
@@ -174,7 +187,6 @@ dt{font:700 26px Kufam}dd{margin:8px 0 0;max-width:26em}
  .belt img{height:22vh}.belt{gap:14vw}
  .about dl{grid-template-columns:minmax(0,1fr);gap:26px}.path li{grid-template-columns:minmax(0,1fr)}.path i{height:10px;margin-top:12px}.contact p{font-size:22px}.contact .mail{font-size:min(5.1vw,34px)}
 }
-header.lt{color:#fff}
 @media(min-width:600px) and (max-width:1100px) and (orientation:portrait){.scan{bottom:17vh}.rings{bottom:40vw}.about dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .still .sc,.still .about{height:auto;margin-top:0}.still .sc .st{visibility:visible}.still main>section{background:var(--bg);color:var(--ink)}.still .st{position:relative;min-height:640px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
@@ -185,10 +197,8 @@ html:lang(en) .hero .lead{right:auto;left:var(--g)}
 html:lang(en) .contact .k{margin-inline-start:.12em}
 html:lang(en) #thread{transform-origin:left}
 html:lang(en) .sc .cap .k{margin-inline-start:.06em}
-@media(max-width:800px){html:lang(en) .sc h2{font-size:min(10.6vw,56px)}header nav{gap:10px}.me{font-size:16px}header{font-size:14px;padding-inline:14px}}
-@media(max-width:380px){header{font-size:13px;padding-inline:10px}header nav{gap:8px}.me{font-size:14px}}
-.me{white-space:nowrap}
-@media(max-width:500px){html:lang(en) .me span{display:none}}
+@media(max-width:800px){html:lang(en) .sc h2{font-size:min(10.6vw,56px)}header nav{gap:10px}header{font-size:14px;padding-inline:14px}}
+@media(max-width:380px){header{font-size:13px;padding-inline:10px}header nav{gap:8px}.me img{height:36px}}
 @media(min-width:801px) and (orientation:landscape),(min-width:1101px){html:lang(en) .sc:not(.abeer):not(.mc) .cap{text-align:right}html:lang(en) .sc:not(.abeer):not(.mc) .cap p{margin-left:auto}}
 dd bdi{font-size:1em;display:inline;margin:0}
 header.solid{background:var(--bg)}

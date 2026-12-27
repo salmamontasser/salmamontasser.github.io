@@ -36,8 +36,11 @@ const lenis=!still&&window.Lenis?new Lenis({lerp:.11,anchors:true}):null;
 if(lenis){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 const soft=matchMedia('(pointer:coarse)').matches?.35:true;
 
-/* لون القائمة والخيط يتبع المشهد الظاهر أعلى الشاشة */
-function tint(i){const r=document.documentElement.style,d=secs[i].dataset;r.setProperty('--ink',d.ink);r.setProperty('--acc',d.acc);r.setProperty('--bg',d.bg);$('header').classList.toggle('solid',secs[i].id==='about'||secs[i].id==='contact')}
+/* لون القائمة والخيط يتبع المشهد الظاهر أعلى الشاشة: اللوجو كحلي على الفاتح وكريمي على الغامق */
+const dark=h=>{const n=parseInt(h.slice(1),16);return(n>>16)*.3+(n>>8&255)*.59+(n&255)*.11<120};
+let covered=()=>false,scene0=true;
+const over=()=>$('header').classList.toggle('over',scene0&&covered());
+function tint(i){scene0=!i;over();const r=document.documentElement.style,d=secs[i].dataset;r.setProperty('--ink',d.ink);r.setProperty('--acc',d.acc);r.setProperty('--bg',d.bg);$('header').classList.toggle('dk',dark(d.bg));$('header').classList.toggle('solid',secs[i].id==='about'||secs[i].id==='contact')}
 
 /* الكشيدة: مقاسها ثابت، والحركة إزاحة فقط فلا تعيد حساب الصفحة */
 function kash(h){
@@ -66,25 +69,35 @@ if(!still)$$('.sc').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 220%',
 secs.forEach((s,i)=>i&&ScrollTrigger.create({trigger:s,start:'top 4%',onEnter:()=>tint(i),onLeaveBack:()=>tint(i-1)}));tint(0);
 
 /* البداية: الكشيدة تتمدد ثم تنفتح على الأعمال */
-{const h=$('.hero h1'),k=$('.k',h),g=$('.grow'),st=$('.hero .st'),sp=$('.strip'),[A,B]=$$('span',h);
+{const h=$('.hero h1'),k=$('.k',h),g=$('.grow'),st=$('.hero .st'),sp=$('.strip'),so=$('.solly'),[A,B]=$$('span',h);
  sp.innerHTML=['r0','sword','tw','dv','bk','gh','r5','w3'].map(n=>`<img src="img/${n}.webp" alt="">`).join('');
  const full=()=>Math.max(40,h.clientWidth-A.offsetWidth-B.offsetWidth);
- const fit=()=>k.style.width=full()+'px';fit();
  const rect=()=>{const a=k.getBoundingClientRect(),b=st.getBoundingClientRect(),z=b.width/st.offsetWidth||1;return{x:(a.left-b.left)/z,y:(a.top-b.top)/z,sx:a.width/z/st.offsetWidth,sy:a.height/z/st.offsetHeight}};
+ /* سولي قاعدة على الكشيدة: أكبر مقاس يسعه المكان تحت القائمة */
+ const LEAN=.045,sit=()=>{const r=rect(),W=st.offsetWidth,kw=r.sx*W,top=$('header').offsetHeight+(small()?70:4),w=Math.min((r.y-top)/(985/1180-LEAN),kw*(small()?1.16:.82));
+  so.style.width=w+'px';so.style.left=r.x+kw/2-w/2+'px';so.style.top=r.y-w*(985/1180-LEAN)+'px'};
+ const fit=()=>{k.style.width=full()+'px';sit()};fit();
  const arm=()=>{
   if(still)return;leave($('.hero'),st);
-  gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.hero',start:'top top',end:()=>'bottom '+innerHeight*2,scrub:soft,invalidateOnRefresh:true,onRefreshInit:fit}})
+  covered=()=>g.style.visibility==='visible'&&gsap.getProperty(g,'y')<$('header').offsetHeight/2;
+  gsap.timeline({defaults:{ease:'none'},onUpdate:over,scrollTrigger:{trigger:'.hero',start:'top top',end:()=>'bottom '+innerHeight*2,scrub:soft,invalidateOnRefresh:true,onRefreshInit:fit}})
    .set([g,sp],{visibility:'visible'},.001)
    .fromTo(g,{x:()=>rect().x,y:()=>rect().y,scaleX:()=>rect().sx,scaleY:()=>rect().sy},{x:0,y:0,scaleX:1,scaleY:1,duration:.34,ease:'power3.inOut'},.01)
+   .fromTo(so,{y:0},{y:()=>-rect().y-so.offsetWidth*LEAN-10,duration:.34,ease:'power3.inOut'},.01)
    .to(A,{xPercent:60,duration:.3,ease:'power2.in'},.03).to(B,{xPercent:-60,duration:.3,ease:'power2.in'},.03)
    .fromTo(sp,{x:()=>innerWidth*.9},{x:()=>-(sp.scrollWidth-innerWidth),duration:.8,ease:'sine.inOut'},.13)
    .fromTo('.strip img',{rotation:9,yPercent:16},{rotation:-3,yPercent:-4,duration:.75,stagger:.02},.2);
-  ScrollTrigger.create({trigger:'.hero',start:()=>'top -'+innerHeight*.5,end:'bottom 104%',onToggle:t=>document.documentElement.style.setProperty('--hink',t.isActive?'#fff':'var(--ink)')});
  };
  if(still||scrollY>40)arm();
  else{const w=k.offsetWidth;gsap.timeline({onComplete(){arm();ScrollTrigger.refresh()}})
    .from(A,{yPercent:-70,rotation:8,opacity:0,duration:.7,ease:'back.out(1.8)'},.15).fromTo(B,{x:w,yPercent:-70,opacity:0},{x:w,yPercent:0,opacity:1,duration:.7,ease:'back.out(1.8)'},.27)
-   .fromTo(k,{scaleX:0},{scaleX:1,duration:1.2,ease:'expo.inOut'},.75).to(B,{x:0,duration:1.2,ease:'expo.inOut'},.75).from('.hero .lead',{opacity:0,duration:.6},1.6)}
+   .fromTo(k,{scaleX:0},{scaleX:1,duration:1.2,ease:'expo.inOut'},.75).to(B,{x:0,duration:1.2,ease:'expo.inOut'},.75).from(so,{scale:0,rotation:-10,duration:.75,ease:'back.out(1.7)'},1.55).from('.hero .lead',{opacity:0,duration:.6},1.8)}
+}
+/* عيون سولي تتبع الماوس؛ على اللمس ترمش فقط */
+if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+ const P=$$('.solly [id$=Pupil]').map(p=>({p,g:p.parentNode.parentNode,o:{x:0,y:0}}));
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||scrollY>innerHeight)return;P.forEach(({p,g,o})=>{const r=g.getBoundingClientRect(),dx=e.clientX-r.x-r.width/2,dy=e.clientY-r.y-r.height/2,d=Math.hypot(dx,dy)||1,m=Math.min(1,d/160);
+  gsap.to(o,{x:-34+dx/d*38*m,y:4+dy/d*18*m,duration:.25,ease:'power2.out',overwrite:true,onUpdate:()=>p.setAttribute('transform',`translate(${o.x} ${o.y})`)})})});
 }
 /* رنّان: رنين ثم شريطان متعاكسان */
 {const [F2,F]=$$('.film'),im=a=>a.map(i=>`<img src="img/r${i}.webp" alt="">`).join('');F.innerHTML=im([0,1,2,3,4,5,6,7]);F2.innerHTML=im([5,3,7,1,6,0,4,2]);
@@ -223,5 +236,5 @@ if(location.hash.length>1){const e=document.getElementById(location.hash.slice(1
  $$('.x').forEach(x=>x.onclick=close);
  addEventListener('keydown',e=>{if(all.hidden&&cs.hidden)return;if(e.key==='Escape')close();if(e.key==='Tab'){const d=all.hidden?cs:all,f=$$('button',d).filter(b=>b.offsetParent);const a=document.activeElement;if(e.shiftKey&&(a===f[0]||a===$('#ct'))){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&a===f.at(-1)){e.preventDefault();f[0].focus()}}});
 }
-Promise.race([Promise.all([document.fonts.load('800 100px Kufam','سلمىـ'),document.fonts.load('400 18px Readex','سلمى')]),new Promise(r=>setTimeout(r,3000))]).catch(()=>{}).then(build);
+Promise.race([Promise.all([document.fonts.load('900 100px Cairo','سلمىـ'),document.fonts.load('800 100px Kufam','سلمىـ'),document.fonts.load('400 18px Readex','سلمى')]),new Promise(r=>setTimeout(r,3000))]).catch(()=>{}).then(build);
 }
