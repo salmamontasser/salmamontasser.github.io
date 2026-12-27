@@ -228,5 +228,5 @@ html:lang(en) .sc .cap .k{margin-inline-start:.06em}
 @media(max-width:800px){html:lang(en) .sc h2{font-size:min(10.6vw,56px)}header nav{gap:10px}header{font-size:14px;padding-inline:14px}}
 @media(max-width:380px){header{font-size:13px;padding-inline:10px}header nav{gap:8px}.me img{height:36px}}
 @media(min-width:801px) and (orientation:landscape),(min-width:1101px){html:lang(en) .sc:not(.abeer):not(.mc) .cap{text-align:right}html:lang(en) .sc:not(.abeer):not(.mc) .cap p{margin-left:auto}}
-.about bdi{font-size:1em;display:inline-block;margin:0}.about .w{margin-inline-start:.2em}
+.about bdi{font-size:1em;display:inline-block;margin:0}.about .w{display:inline;font:inherit;color:inherit;margin:0;white-space:nowrap}.about .w bdi{margin-right:.2em}
 header.solid{background:var(--bg)}
