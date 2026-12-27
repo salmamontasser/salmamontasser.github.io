@@ -237,3 +237,6 @@ html:lang(en) .sc .cap .k{margin-inline-start:.06em}
 @media(min-width:801px) and (orientation:landscape),(min-width:1101px){html:lang(en) .sc:not(.abeer):not(.mc) .cap{text-align:right}html:lang(en) .sc:not(.abeer):not(.mc) .cap p{margin-left:auto}}
 .about bdi{font-size:1em;display:inline-block;margin:0}.about .w{display:inline;font:inherit;color:inherit;margin:0;white-space:nowrap}.about .w bdi{margin-right:.2em}
 header.solid{background:var(--bg)}
+
+/* الماوس هو مؤشر اللوجو؛ يكبر سنة على كل ما يُضغط */
+@media(hover:hover) and (pointer:fine){html{cursor:url(brand/pointer-32.png) 1 1,auto;cursor:image-set(url(brand/pointer-32.png) 1x,url(brand/pointer-32-2x.png) 2x) 1 1,auto}a,button{cursor:url(brand/pointer-40.png) 1 1,pointer;cursor:image-set(url(brand/pointer-40.png) 1x,url(brand/pointer-40-2x.png) 2x) 1 1,pointer}}
