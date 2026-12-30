@@ -45,6 +45,8 @@ bdi{font-size:.74em;display:inline-block;margin-right:.3em}
 /* البداية */
 .hero{height:225vh}.works{height:380vh;margin-top:0}
 .hero h1{position:absolute;inset:0 4vw auto;top:58%;transform:translateY(-50%);font-family:Cairo,Tahoma;font-weight:900;--kh:.147em;--kd:0em;font-size:min(17vw,40vh);display:flex;align-items:baseline;line-height:1.5}
+/* الاسم مرسوم فيكتور (Cairo Black) حتى يظهر بنفس الشكل على كل جهاز */
+.hero h1 svg{display:inline-block;vertical-align:baseline;height:.7em;fill:currentColor;overflow:visible}
 .hero h1 .k{flex:none;align-self:baseline;margin-inline:-.02em}
 /* الجملة والأزرار في صف واحد: الجملة في أول السطر والأزرار في آخره */
 .intro{position:absolute;inset:auto var(--g) var(--s6);display:flex;justify-content:space-between;align-items:end;gap:var(--s5)}
@@ -175,6 +177,9 @@ dt{font:700 22px/1.4 var(--brand)}dd{margin:var(--s2) 0 0;max-width:24em}
 .contact{margin-top:-100vh;position:relative;z-index:var(--z);background:var(--bg);color:var(--ink);overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(74px + var(--s5)) var(--g) var(--s6);font-family:var(--brand)}
 .contact h2{font-family:var(--brand);font-weight:900;font-size:9vw;display:flex;align-items:baseline;--kh:.147em;--kd:0em}
 .contact .k{flex:none}
+/* حرف المد «ـ» يصل الحروف بالكشيدة ويختفي تحتها */
+html:lang(ar) .cap .k{margin-inline:-.25em}
+.contact h2 b{font-weight:inherit;display:inline-block}.contact h2 span:first-child b{margin-inline-end:-.25em}.contact h2 span:last-child b{margin-inline-start:-.25em}
 .contact p{margin:0}
 .contact .mail{margin-top:var(--s5);font-weight:700;font-size:clamp(22px,3.6vw,52px);line-height:1.4}
 .contact .mail a{text-decoration-thickness:3px}
